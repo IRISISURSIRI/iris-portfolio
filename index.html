@@ -1,98 +1,261 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ooo | 雪季日常與個人經歷</title>
-    <style>
-        :root {
-            --bg-warm: #f4f1ea;         /* 無印風暖米紙感 */
-            --sidebar-bg: #faf9f6;       /* 左側固定選單溫潤底色 */
-            --surface-silver: #e5e7eb;   /* 韓國銀色家具金屬感 */
-            --card-bg: #faf9f6;          /* 卡片底色 */
-            --silver-border: #cbd5e1;    /* 銀灰細線邊框 */
-            --silver-shine: linear-gradient(135deg, #ffffff 0%, #d1d5db 45%, #9ca3af 100%);
-            --text-main: #27272a;        /* 深炭灰文字 */
-            --text-muted: #64748b;       /* 次要文字 */
-            --accent-wood: #b08968;      /* 暖木色點綴 */
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRIS | 跨領域觀光行政、國際物流與多語專業人才</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a5f;       /* 沉穩深海藍 */
+      --primary-light: #2c5282;
+      --accent: #0d9488;        /* 專業青碧綠 */
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            scroll-behavior: smooth;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
-            background-color: var(--bg-warm);
-            color: var(--text-main);
-            line-height: 1.7;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        /* 頂部閱讀進度條 */
-        .progress-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--accent-wood), #94a3b8);
-            width: 0%;
-            z-index: 1001;
-        }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.75;
+    }
 
-        /* 整體左右分欄結構（參考你傳的排版） */
-        .layout {
-            display: flex;
-            min-height: 100vh;
-        }
+    /* 導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
 
-        /* 左側固定極簡側邊欄 */
-        .sidebar {
-            width: 250px;
-            flex-shrink: 0;
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            background-color: var(--sidebar-bg);
-            border-right: 1px solid var(--silver-border);
-            padding: 3.5rem 2rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            z-index: 100;
-        }
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-        .brand-area {
-            text-align: center;
-        }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
 
-        .brand-name {
-            font-size: 1.45rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            color: var(--text-main);
-            text-decoration: none;
-            display: block;
-            margin-bottom: 0.4rem;
-        }
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
 
-        .silver-tag {
-            display: inline-block;
-            font-size: 0.68rem;
-            padding: 0.15rem 0.6rem;
-            border-radius: 999px;
-            background: var(--silver-shine);
-            border: 1px solid #94a3b8;
-            color: #1e293b;
-            letter-spacing: 0.08em;
-            font-weight: 600;
-        }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
 
-        /* 參考圖的極簡細線選單 */
-        .side-nav {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* 主視覺 Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #115e59 100%);
+      color: #ffffff;
+      padding: 5.5rem 1.5rem 4.5rem;
+    }
+
+    .hero-container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: #cbd5e1;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      max-width: 720px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-tags span {
+      background: rgba(13, 148, 136, 0.25);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      color: #ccfbf1;
+      padding: 0.3rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #0f766e;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* 通用區塊容器 */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 5rem;
+    }
+
+    section {
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 1.4rem;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    /* 關於我 */
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .about-card p {
+      margin-bottom: 1rem;
+      color: #334155;
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.75rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .highlight-item {
+      background: #f1f5f9;
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+    }
+
+    .highlight-item strong {
+      display: block;
+      color: var(--primary);
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .highlight-item span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* 時間軸經歷 */
+    .timeline {
+      position: relative;
+      padding-left: 1.75rem;
+      border-left: 2px solid #cbd5e1;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.7
